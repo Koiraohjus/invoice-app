@@ -11,4 +11,6 @@
 export type * from './models/Customer'
 export type * from './models/Quote'
 export type * from './models/QuoteItem'
+export type * from './models/Invoice'
+export type * from './models/InvoiceItem'
 export type * from './commonInputTypes'

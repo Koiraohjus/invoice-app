@@ -15,6 +15,7 @@ model Customer {
   phone     String?
 
   quotes    Quote[]
+  invoices  Invoice[]
 
   createdAt DateTime @default(now())
 }
@@ -40,6 +41,35 @@ model QuoteItem {
 
   quoteId     Int
   quote       Quote @relation(fields: [quoteId], references: [id])
+
+  createdAt   DateTime @default(now())
+}
+
+model Invoice {
+  id              Int      @id @default(autoincrement())
+
+  invoiceNumber   String
+  referenceNumber String
+
+  customerId      Int
+  customer        Customer @relation(fields: [customerId], references: [id])
+
+  dueDate         DateTime
+
+  createdAt       DateTime @default(now())
+
+  items           InvoiceItem[]
+}
+
+model InvoiceItem {
+  id          Int      @id @default(autoincrement())
+
+  description String
+  quantity    Int
+  unitPrice   Float
+
+  invoiceId   Int
+  invoice     Invoice @relation(fields: [invoiceId], references: [id])
 
   createdAt   DateTime @default(now())
 }
