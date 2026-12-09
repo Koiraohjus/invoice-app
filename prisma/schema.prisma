@@ -6,12 +6,40 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
-
+//Customer table
 model Customer {
   id        Int      @id @default(autoincrement())
   name      String
   company   String?
   email     String?
   phone     String?
+
+  quotes    Quote[]
+
   createdAt DateTime @default(now())
+}
+//Quote table JOIN customer with customer id
+model Quote {
+  id         Int      @id @default(autoincrement())
+  title      String
+
+  customerId Int
+  customer   Customer @relation(fields: [customerId], references: [id])
+
+  items      QuoteItem[]
+
+  createdAt  DateTime @default(now())
+}
+//Items for quote JOIN to quote with id
+model QuoteItem {
+  id          Int      @id @default(autoincrement())
+
+  description String
+  quantity    Int
+  unitPrice   Float
+
+  quoteId     Int
+  quote       Quote @relation(fields: [quoteId], references: [id])
+
+  createdAt   DateTime @default(now())
 }

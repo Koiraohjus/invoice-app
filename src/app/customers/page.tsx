@@ -1,3 +1,4 @@
+//Customers page
 import Link from "next/link";
 import { getCustomers } from "@/services/customer.service";
 
@@ -9,7 +10,12 @@ export default async function CustomersPage() {
       <h1 className="text-3xl font-bold mb-6">
         Customers
       </h1>
-      <Link href="/customers/new">New Customer</Link>
+      {/*Add new customer*/}
+      <Link 
+      href="/customers/new"
+      className="inline-block mb-4">
+        New Customer
+      </Link>
       {customers.map((customer) => (
         <div
           key={customer.id}

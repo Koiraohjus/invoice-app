@@ -16,9 +16,8 @@ export default async function EditCustomerPage(
   { params }: Props
 ) {
   const { id } = await params;
-
-  const customer =
-    await getCustomerById(Number(id));
+  //Get customer from data base throug customer service
+  const customer = await getCustomerById(Number(id));
 
   if (!customer) {
     return <h1>Customer not found</h1>;
@@ -28,7 +27,7 @@ export default async function EditCustomerPage(
     formData: FormData
   ) {
     "use server";
-
+    //Server action for updating customer.
     await updateCustomerAction(
       customerId,
       formData
@@ -38,7 +37,6 @@ export default async function EditCustomerPage(
   return (
     <main>
       <h1>Edit Customer</h1>
-
       <form action={updateAction}>
         <div>
           <label>Name</label>
